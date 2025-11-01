@@ -1,20 +1,28 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Flashcard.css';
 
 interface FlashcardProps {
   question: string;
   answer: string;
+  isFlipped: boolean;
+  onFlip: () => void;
 }
 
-const Flashcard: React.FC<FlashcardProps> = ({ question, answer }) => {
-  const [isFlipped, setIsFlipped] = useState(false);
-
-  const handleFlip = () => {
-    setIsFlipped(!isFlipped);
-  };
-
+const Flashcard: React.FC<FlashcardProps> = ({ question, answer, isFlipped, onFlip }) => {
   return (
-    <div className={`flashcard ${isFlipped ? 'flipped' : ''}`} onClick={handleFlip}>
+    <div
+      className={`flashcard ${isFlipped ? 'flipped' : ''}`}
+      onClick={() => {
+        if (!isFlipped) {
+          onFlip();
+        }
+      }}
+      onMouseLeave={() => {
+        if (isFlipped) {
+          onFlip();
+        }
+      }}
+    >
       <div className="flashcard-inner">
         <div className="flashcard-front">
           <p>{question}</p>
